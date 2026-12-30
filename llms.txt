@@ -1,0 +1,24 @@
+# chronosphere-mezmo-mvp
+
+> A small log pipeline demo: a Python log generator, Fluent Bit standing in for Mezmo, and an OpenTelemetry collector on the way to Chronosphere.
+
+`app/log-generator.py` writes structured lines to `logs/app.log`. Fluent Bit tails and parses them, adds fields and forwards them to the OpenTelemetry collector, which today prints them with the debug exporter. A read only MCP server tails, summarises and searches the log file and describes the pipeline stages from the config files.
+
+## Docs
+
+- [README](README.md): overview and how to run the demo
+- [AGENTS.md](AGENTS.md): entry point for AI agents, commands and the AI links rule
+
+## MCP server
+
+- [MCP server](mcp/README.md): read only tools to tail, summarise and search the log file and describe the pipeline
+- [Server code](mcp/server.py): the four tools
+- [Claude Code config](.mcp.json): starts the server
+
+## Optional
+
+- [Log generator](app/log-generator.py): the demo app
+- [Fluent Bit config](Fluentbit/fluent-bit.conf): input, filter and output
+- [Fluent Bit parsers](Fluentbit/parsers.conf): the log line parser
+- [Collector config](otel-collector/otel-collector.yaml): receivers, processors and exporters
+- [Docker Compose](docker-compose.yml): the three services together

@@ -1,0 +1,34 @@
+name: MCP server
+
+on:
+  pull_request:
+    paths:
+      - "mcp/**"
+      - ".mcp.json"
+      - "llms.txt"
+      - "AGENTS.md"
+      - ".github/workflows/mcp.yml"
+  push:
+    paths:
+      - "mcp/**"
+      - ".mcp.json"
+      - "llms.txt"
+      - "AGENTS.md"
+      - ".github/workflows/mcp.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  mcp-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the MCP SDK
+        run: pip install -r mcp/requirements.txt
+      - name: MCP tests
+        run: python -m pytest -q mcp
