@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "chronosphere-mezmo-mvp": {
+      "command": "python3",
+      "args": ["mcp/server.py"],
+      "env": {
+        "LOG_FILE": "${LOG_FILE:-logs/app.log}"
+      }
+    }
+  }
+}
